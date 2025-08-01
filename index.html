@@ -1083,30 +1083,50 @@
             }, 500);
         }
 
-        // Watch a single ad
-        function watchAd() {
-            if (typeof show_9635778 === 'function') {
-                show_9635778().then(() => {
-                    // Ad watched successfully
-                    userData.adsWatched++;
-                    userData.points += POINTS_PER_AD;
-                    saveUserData();
-                    updateUI();
-                }).catch(error => {
-                    console.error('Error showing ad:', error);
-                    alert('Error showing ad. Please try again.');
-                });
-            } else {
-                // For demo purposes, simulate ad watching
-                setTimeout(() => {
-                    userData.adsWatched++;
-                    userData.points += POINTS_PER_AD;
-                    saveUserData();
-                    updateUI();
-                    alert('Ad watched! You earned 2 points.');
-                }, 1000);
-            }
+// Watch a single ad
+function watchAd() {
+    return new Promise((resolve, reject) => {
+        if (typeof show_9624679 === 'function') {
+            show_9624679().then(() => {
+                // Ad watched successfully
+                userData.adsWatched++;
+                userData.points += 2; // প্রতিটি এড দেখলে 2 পয়েন্ট যোগ হবে
+                currentAdCount++;
+                
+                // Update progress
+                const progressElement = document.getElementById(progress-${currentTask});
+                if (progressElement) {
+                    progressElement.textContent = ${currentAdCount}/${totalAdsToWatch} ads watched;
+                }
+                
+                saveUserData();
+                updateUI();
+                resolve();
+            }).catch(error => {
+                console.error('Error showing ad:', error);
+                reject(error);
+            });
+        } else {
+            // For demo purposes, simulate ad watching
+            setTimeout(() => {
+                userData.adsWatched++;
+                userData.points += 2; // প্রতিটি এড দেখলে 2 পয়েন্ট যোগ হবে
+                currentAdCount++;
+                
+                // Update progress
+                const progressElement = document.getElementById(progress-${currentTask});
+                if (progressElement) {
+                    progressElement.textContent = ${currentAdCount}/${totalAdsToWatch} ads watched;
+                }
+                
+                saveUserData();
+                updateUI();
+                alert('Ad watched! You earned 2 points.');
+                resolve();
+            }, 1000);
         }
+    });
+}
 
         // Start a task (watch ads)
         function startTask(adCount) {
